@@ -60,7 +60,7 @@
 </template>
 
 <script setup lang="ts">
-definePageMeta({ layout: 'panel', middleware: ['admin'] })
+definePageMeta({ layout: 'panel', middleware: ['super-admin'] })
 const { t } = useI18n()
 const search = ref('')
 const statusFilter = ref('')
