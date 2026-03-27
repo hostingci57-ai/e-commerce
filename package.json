@@ -1,0 +1,39 @@
+{
+  "name": "opecart",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "nuxt dev",
+    "build": "nuxt build",
+    "preview": "nuxt preview",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:push": "drizzle-kit push",
+    "db:studio": "drizzle-kit studio"
+  },
+  "dependencies": {
+    "nuxt": "^3.14",
+    "@nuxt/ui": "^3.0",
+    "@nuxt/icon": "^1.0",
+    "@iconify-json/lucide": "latest",
+    "@pinia/nuxt": "^0.9",
+    "pinia": "^2.2",
+    "drizzle-orm": "^0.45",
+    "pg": "^8.13",
+    "ioredis": "^5.4",
+    "socket.io": "^4.8",
+    "socket.io-client": "^4.8",
+    "@socket.io/redis-adapter": "^8.3",
+    "argon2": "^0.41",
+    "zod": "^3.23",
+    "nanoid": "^5.0"
+  },
+  "devDependencies": {
+    "drizzle-kit": "^0.31",
+    "@nuxt/devtools": "latest",
+    "@types/node": "^22",
+    "@types/pg": "^8.11",
+    "typescript": "^5.6"
+  }
+}
