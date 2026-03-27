@@ -22,11 +22,11 @@
 </template>
 
 <script setup lang="ts">
-definePageMeta({ layout: 'panel', middleware: ['auth', 'admin'] })
+definePageMeta({ layout: 'panel', middleware: ['admin'] })
 
 const { t } = useI18n()
 
-const { data, pending: loading, refresh } = await useApi<any>('/api/panel/design/banners')
+const { data, pending: loading, refresh } = await useApi<any>('/api/design/banners')
 const items = computed(() => data.value?.data || [])
 
 const columns = [
@@ -37,6 +37,6 @@ const columns = [
 ]
 
 async function deleteItem(id: number) {
-  try { await $fetch(`/api/panel/design/banners/${id}`, { method: 'DELETE' }); refresh() } catch (err) { console.error(err) }
+  try { await $fetch(`/api/design/banners/${id}`, { method: 'DELETE' }); refresh() } catch (err) { console.error(err) }
 }
 </script>

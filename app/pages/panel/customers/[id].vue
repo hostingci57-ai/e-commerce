@@ -92,22 +92,22 @@
 </template>
 
 <script setup lang="ts">
-definePageMeta({ layout: 'panel', middleware: ['auth', 'admin'] })
+definePageMeta({ layout: 'panel', middleware: ['admin'] })
 
 const { t } = useI18n()
 const route = useRoute()
 const customerId = route.params.id as string
 
-const { data: customerData, pending: loadingCustomer, refresh } = await useApi<any>(`/api/panel/customers/${customerId}`)
+const { data: customerData, pending: loadingCustomer, refresh } = await useApi<any>(`/api/customers/${customerId}`)
 
 const customer = computed(() => customerData.value?.data?.customer || null)
 const customerOrders = computed(() => customerData.value?.data?.orders || [])
 const customerAddresses = computed(() => customerData.value?.data?.addresses || [])
 
-const { data: groupData } = await useApi<any>('/api/panel/customers/groups/list')
+const { data: groupData } = await useApi<any>('/api/customers/groups')
 const groupOptions = computed(() => {
   const items = groupData.value?.data || []
-  return [{ label: t('panel.none', '-- None --'), value: null }, ...items.map((g: any) => ({ label: g.name, value: g.id }))]
+  return [{ label: t('panel.none', '-- None --'), value: 0 }, ...items.map((g: any) => ({ label: g.name, value: g.id }))]
 })
 
 const profileForm = reactive({
@@ -132,7 +132,7 @@ const savingProfile = ref(false)
 async function saveProfile() {
   savingProfile.value = true
   try {
-    await $fetch(`/api/panel/customers/${customerId}`, { method: 'PUT', body: profileForm })
+    await $fetch(`/api/customers/${customerId}`, { method: 'PUT', body: profileForm })
     refresh()
   } catch (err) { console.error(err) } finally { savingProfile.value = false }
 }

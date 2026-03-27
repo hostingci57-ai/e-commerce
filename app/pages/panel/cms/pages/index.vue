@@ -31,7 +31,7 @@
 </template>
 
 <script setup lang="ts">
-definePageMeta({ layout: 'panel', middleware: ['auth', 'admin'] })
+definePageMeta({ layout: 'panel', middleware: ['admin'] })
 
 const { t } = useI18n()
 const search = ref('')
@@ -42,7 +42,7 @@ const { data, pending: loading, refresh } = await useApi<any>(
   computed(() => {
     const params = new URLSearchParams({ page: String(page.value), limit: String(limit) })
     if (search.value) params.set('search', search.value)
-    return `/api/panel/cms/pages?${params.toString()}`
+    return `/api/cms/pages?${params.toString()}`
   }),
 )
 
@@ -59,6 +59,6 @@ const columns = [
 watch(search, () => { page.value = 1 })
 
 async function deleteItem(id: number) {
-  try { await $fetch(`/api/panel/cms/pages/${id}`, { method: 'DELETE' }); refresh() } catch (err) { console.error(err) }
+  try { await $fetch(`/api/cms/pages/${id}`, { method: 'DELETE' }); refresh() } catch (err) { console.error(err) }
 }
 </script>

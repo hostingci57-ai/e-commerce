@@ -36,7 +36,7 @@
 </template>
 
 <script setup lang="ts">
-definePageMeta({ layout: 'panel', middleware: ['auth', 'admin'] })
+definePageMeta({ layout: 'panel', middleware: ['admin'] })
 
 const { t } = useI18n()
 const route = useRoute()
@@ -45,7 +45,7 @@ const itemId = route.params.id as string
 
 const form = reactive({ name: '', image: '', sortOrder: 0, status: true })
 
-const { data: itemData, pending: loadingItem } = await useApi<any>(`/api/panel/catalog/manufacturers/${itemId}`)
+const { data: itemData, pending: loadingItem } = await useApi<any>(`/api/catalog/manufacturers/${itemId}`)
 
 watch(itemData, (data) => {
   if (data?.data) {
@@ -68,7 +68,7 @@ function validate(state: typeof form) {
 async function onSubmit() {
   saving.value = true
   try {
-    await $fetch(`/api/panel/catalog/manufacturers/${itemId}`, { method: 'PUT', body: form })
+    await $fetch(`/api/catalog/manufacturers/${itemId}`, { method: 'PUT', body: form })
     router.push('/panel/catalog/manufacturers')
   } catch (err) { console.error('Save failed:', err) } finally { saving.value = false }
 }

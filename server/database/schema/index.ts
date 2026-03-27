@@ -59,3 +59,6 @@ export * from './session'
 
 // Setting
 export * from './setting'
+
+// Theme
+export * from './theme'

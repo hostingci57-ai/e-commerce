@@ -15,6 +15,7 @@ export function useLanguages() {
 
   return {
     availableLocales,
+    locales: availableLocales,  // alias — pages that destructure as { locales } will work
     defaultLanguage,
     switchLocale,
     loading: ref(false),

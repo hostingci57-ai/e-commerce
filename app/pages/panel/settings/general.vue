@@ -88,7 +88,7 @@
 </template>
 
 <script setup lang="ts">
-definePageMeta({ layout: 'panel', middleware: ['auth', 'admin'] })
+definePageMeta({ layout: 'panel', middleware: ['admin'] })
 const { t } = useI18n()
 
 const form = reactive({
@@ -98,7 +98,7 @@ const form = reactive({
   maintenance: false, items_per_page: 20, allow_reviews: true, guest_checkout: true,
 })
 
-const { data: settingsData } = await useApi<any>('/api/panel/settings?group=general')
+const { data: settingsData } = await useApi<any>('/api/settings?group=general')
 watch(settingsData, (data) => {
   if (data?.data) {
     const settings = data.data
@@ -110,10 +110,10 @@ watch(settingsData, (data) => {
   }
 }, { immediate: true })
 
-const { data: langData } = await useApi<any>('/api/panel/localisation/languages/list')
+const { data: langData } = await useApi<any>('/api/localisation/languages')
 const languageOptions = computed(() => (langData.value?.data || []).map((l: any) => ({ label: l.name, value: l.code })))
 
-const { data: currData } = await useApi<any>('/api/panel/localisation/currencies/list')
+const { data: currData } = await useApi<any>('/api/localisation/currencies')
 const currencyOptions = computed(() => (currData.value?.data || []).map((c: any) => ({ label: `${c.title} (${c.code})`, value: c.code })))
 
 const saving = ref(false)
@@ -121,7 +121,7 @@ const saving = ref(false)
 async function onSubmit() {
   saving.value = true
   try {
-    await $fetch('/api/panel/settings', { method: 'PUT', body: { group: 'general', settings: form } })
+    await $fetch('/api/settings', { method: 'PUT', body: { group: 'general', settings: form } })
   } catch (err) { console.error(err) } finally { saving.value = false }
 }
 </script>

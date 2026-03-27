@@ -58,10 +58,10 @@
 </template>
 
 <script setup lang="ts">
-definePageMeta({ layout: 'panel', middleware: ['auth', 'admin'] })
+definePageMeta({ layout: 'panel', middleware: ['admin'] })
 const { t } = useI18n()
 
-const { data, pending: loading, refresh } = await useApi<any>('/api/panel/users/groups')
+const { data, pending: loading, refresh } = await useApi<any>('/api/users/groups')
 const items = computed(() => data.value?.data || [])
 
 const columns = [
@@ -127,13 +127,13 @@ async function save() {
     const permObj: Record<string, boolean> = {}
     for (const p of roleForm.permissions) permObj[p] = true
     const body = { name: roleForm.name, permissions: permObj }
-    const url = editing.value ? `/api/panel/users/groups/${editing.value.id}` : '/api/panel/users/groups'
+    const url = editing.value ? `/api/users/groups/${editing.value.id}` : '/api/users/groups'
     await $fetch(url, { method: editing.value ? 'PUT' : 'POST', body })
     modalOpen.value = false; refresh()
   } catch (err) { console.error(err) } finally { saving.value = false }
 }
 
 async function deleteItem(id: number) {
-  try { await $fetch(`/api/panel/users/groups/${id}`, { method: 'DELETE' }); refresh() } catch (err) { console.error(err) }
+  try { await $fetch(`/api/users/groups/${id}`, { method: 'DELETE' }); refresh() } catch (err) { console.error(err) }
 }
 </script>

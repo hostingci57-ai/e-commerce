@@ -65,7 +65,7 @@
 </template>
 
 <script setup lang="ts">
-definePageMeta({ layout: 'panel', middleware: ['auth', 'admin'] })
+definePageMeta({ layout: 'panel', middleware: ['admin'] })
 
 const { t } = useI18n()
 const router = useRouter()
@@ -97,11 +97,11 @@ watch(languages, () => {
   }
 }, { immediate: true })
 
-const { data: parentData } = await useApi<Array<{ id: number; name: string; level: number }>>('/api/panel/catalog/categories/tree')
+const { data: parentData } = await useApi<Array<{ id: number; name: string; level: number }>>('/api/catalog/categories/tree')
 const parentOptions = computed(() => {
   const items = parentData.value?.data || []
   return [
-    { label: t('panel.categories.noParent', '-- No Parent --'), value: null },
+    { label: t('panel.categories.noParent', '-- No Parent --'), value: 0 },
     ...items.map(c => ({ label: `${'—'.repeat(c.level || 0)} ${c.name}`, value: c.id })),
   ]
 })
@@ -120,7 +120,7 @@ function validate(state: typeof form) {
 async function onSubmit() {
   saving.value = true
   try {
-    await $fetch('/api/panel/catalog/categories', { method: 'POST', body: form })
+    await $fetch('/api/catalog/categories', { method: 'POST', body: form })
     router.push('/panel/catalog/categories')
   } catch (err) {
     console.error('Save failed:', err)

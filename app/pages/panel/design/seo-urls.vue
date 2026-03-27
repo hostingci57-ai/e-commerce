@@ -53,7 +53,7 @@
 </template>
 
 <script setup lang="ts">
-definePageMeta({ layout: 'panel', middleware: ['auth', 'admin'] })
+definePageMeta({ layout: 'panel', middleware: ['admin'] })
 
 const { t } = useI18n()
 const { locales } = useLanguages()
@@ -66,7 +66,7 @@ const { data, pending: loading, refresh } = await useApi<any>(
   computed(() => {
     const params = new URLSearchParams({ page: String(page.value), limit: String(limit) })
     if (search.value) params.set('search', search.value)
-    return `/api/panel/design/seo-urls?${params.toString()}`
+    return `/api/design/seo-urls?${params.toString()}`
   }),
 )
 
@@ -102,7 +102,7 @@ function openModal(item?: any) {
 async function save() {
   saving.value = true
   try {
-    const url = editing.value ? `/api/panel/design/seo-urls/${editing.value.id}` : '/api/panel/design/seo-urls'
+    const url = editing.value ? `/api/design/seo-urls/${editing.value.id}` : '/api/design/seo-urls'
     await $fetch(url, { method: editing.value ? 'PUT' : 'POST', body: seoForm })
     modalOpen.value = false
     refresh()
@@ -110,6 +110,6 @@ async function save() {
 }
 
 async function deleteItem(id: number) {
-  try { await $fetch(`/api/panel/design/seo-urls/${id}`, { method: 'DELETE' }); refresh() } catch (err) { console.error(err) }
+  try { await $fetch(`/api/design/seo-urls/${id}`, { method: 'DELETE' }); refresh() } catch (err) { console.error(err) }
 }
 </script>

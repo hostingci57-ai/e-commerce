@@ -92,12 +92,12 @@ export const useAuthStore = defineStore('auth', () => {
     loading.value = true
     error.value = null
     try {
-      const res = await $fetch<{ success: boolean; data: { user: User }; message?: string }>('/api/auth/admin-login', {
+      const res = await $fetch<{ success: boolean; data: User; message?: string }>('/api/auth/admin-login', {
         method: 'POST',
         body: { email, password },
       })
-      if (res.success && res.data?.user) {
-        user.value = res.data.user
+      if (res.success && res.data) {
+        user.value = res.data
       } else {
         error.value = res.message || 'Login failed'
       }
@@ -128,16 +128,24 @@ export const useAuthStore = defineStore('auth', () => {
     loading.value = true
     error.value = null
     try {
+      // SSR'da cookie'yi manual forward et
+      const headers: Record<string, string> = {}
+      if (import.meta.server) {
+        const reqHeaders = useRequestHeaders(['cookie'])
+        if (reqHeaders.cookie) headers.cookie = reqHeaders.cookie
+      }
+
       const res = await $fetch<{
         success: boolean
-        data: { type: 'user' | 'customer'; profile: User | Customer } | null
-      }>('/api/auth/me')
+        data: any
+      }>('/api/auth/me', { headers })
       if (res.success && res.data) {
-        if (res.data.type === 'user') {
-          user.value = res.data.profile as User
+        const { type, ...profile } = res.data
+        if (type === 'admin') {
+          user.value = profile as User
           customer.value = null
-        } else {
-          customer.value = res.data.profile as Customer
+        } else if (type === 'customer') {
+          customer.value = profile as Customer
           user.value = null
         }
       } else {

@@ -44,11 +44,11 @@
 </template>
 
 <script setup lang="ts">
-definePageMeta({ layout: 'panel', middleware: ['auth', 'admin'] })
+definePageMeta({ layout: 'panel', middleware: ['admin'] })
 
 const { t } = useI18n()
 
-const { data, pending: loading, refresh } = await useApi<any>('/api/panel/customers/groups')
+const { data, pending: loading, refresh } = await useApi<any>('/api/customers/groups')
 const items = computed(() => data.value?.data || [])
 
 const columns = [
@@ -74,7 +74,7 @@ function openModal(item?: any) {
 async function save() {
   saving.value = true
   try {
-    const url = editing.value ? `/api/panel/customers/groups/${editing.value.id}` : '/api/panel/customers/groups'
+    const url = editing.value ? `/api/customers/groups/${editing.value.id}` : '/api/customers/groups'
     await $fetch(url, { method: editing.value ? 'PUT' : 'POST', body: form })
     modalOpen.value = false
     refresh()
@@ -82,6 +82,6 @@ async function save() {
 }
 
 async function deleteItem(id: number) {
-  try { await $fetch(`/api/panel/customers/groups/${id}`, { method: 'DELETE' }); refresh() } catch (err) { console.error(err) }
+  try { await $fetch(`/api/customers/groups/${id}`, { method: 'DELETE' }); refresh() } catch (err) { console.error(err) }
 }
 </script>

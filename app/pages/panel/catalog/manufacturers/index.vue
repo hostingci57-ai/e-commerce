@@ -48,7 +48,7 @@
 </template>
 
 <script setup lang="ts">
-definePageMeta({ layout: 'panel', middleware: ['auth', 'admin'] })
+definePageMeta({ layout: 'panel', middleware: ['admin'] })
 
 const { t } = useI18n()
 const search = ref('')
@@ -59,7 +59,7 @@ const { data, pending: loading, refresh } = await useApi<any>(
   computed(() => {
     const params = new URLSearchParams({ page: String(page.value), limit: String(limit) })
     if (search.value) params.set('search', search.value)
-    return `/api/panel/catalog/manufacturers?${params.toString()}`
+    return `/api/catalog/manufacturers?${params.toString()}`
   }),
 )
 
@@ -86,7 +86,7 @@ async function deleteItem() {
   if (!deleteTarget.value) return
   deleting.value = true
   try {
-    await $fetch(`/api/panel/catalog/manufacturers/${deleteTarget.value.id}`, { method: 'DELETE' })
+    await $fetch(`/api/catalog/manufacturers/${deleteTarget.value.id}`, { method: 'DELETE' })
     deleteModalOpen.value = false
     refresh()
   } catch (err) { console.error('Delete failed:', err) } finally { deleting.value = false }

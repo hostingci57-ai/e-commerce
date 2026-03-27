@@ -3,11 +3,12 @@
     <h2 class="text-xl font-bold text-center mb-6">{{ t('panel.login.title', 'Admin Login') }}</h2>
 
     <UForm :state="form" :validate="validate" @submit="onSubmit" class="space-y-4">
-      <UFormField :label="t('panel.login.username', 'Username')" name="username">
+      <UFormField :label="t('panel.login.email', 'Email')" name="email">
         <UInput
-          v-model="form.username"
-          :placeholder="t('panel.login.usernamePlaceholder', 'Enter your username')"
-          icon="i-heroicons-user"
+          v-model="form.email"
+          type="email"
+          :placeholder="t('panel.login.emailPlaceholder', 'Enter your email')"
+          icon="i-heroicons-envelope"
           size="lg"
           class="w-full"
         />
@@ -57,7 +58,7 @@ const authStore = useAuthStore()
 const route = useRoute()
 
 const form = reactive({
-  username: '',
+  email: '',
   password: '',
 })
 
@@ -65,23 +66,22 @@ const showPassword = ref(false)
 
 function validate(state: typeof form) {
   const errors: Array<{ name: string; message: string }> = []
-  if (!state.username) errors.push({ name: 'username', message: t('validation.required', 'This field is required') })
+  if (!state.email) errors.push({ name: 'email', message: t('validation.required', 'This field is required') })
   if (!state.password) errors.push({ name: 'password', message: t('validation.required', 'This field is required') })
   return errors
 }
 
 async function onSubmit() {
   authStore.clearError()
-  await authStore.adminLogin(form.username, form.password)
+  await authStore.adminLogin(form.email, form.password)
   if (authStore.isAdmin) {
     const redirect = route.query.redirect as string
-    navigateTo(redirect || '/panel')
+    await navigateTo(redirect || '/panel')
   }
 }
 
 onMounted(() => {
   authStore.clearError()
-  // If already authenticated as admin, redirect
   if (authStore.isAdmin) {
     navigateTo('/panel')
   }

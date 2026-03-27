@@ -12,7 +12,7 @@ export default defineEventHandler(async (event) => {
   // Clear cookie
   deleteCookie(event, 'session_id', {
     httpOnly: true,
-    secure: true,
+    secure: process.env.NODE_ENV === 'production',
     sameSite: 'lax',
     path: '/',
   })

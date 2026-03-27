@@ -66,7 +66,7 @@
 </template>
 
 <script setup lang="ts">
-definePageMeta({ layout: 'panel', middleware: ['auth', 'admin'] })
+definePageMeta({ layout: 'panel', middleware: ['admin'] })
 
 const { t } = useI18n()
 const search = ref('')
@@ -75,7 +75,7 @@ const page = ref(1)
 const limit = 20
 
 const statusOptions = [
-  { label: t('panel.allStatuses', 'All'), value: '' },
+  { label: t('panel.allStatuses', 'All'), value: 'all' },
   { label: t('panel.reviews.approved', 'Approved'), value: '1' },
   { label: t('panel.reviews.pending', 'Pending'), value: '0' },
 ]
@@ -85,7 +85,7 @@ const { data, pending: loading, refresh } = await useApi<any>(
     const params = new URLSearchParams({ page: String(page.value), limit: String(limit) })
     if (search.value) params.set('search', search.value)
     if (statusFilter.value) params.set('status', statusFilter.value)
-    return `/api/panel/catalog/reviews?${params.toString()}`
+    return `/api/catalog/reviews?${params.toString()}`
   }),
 )
 
@@ -106,14 +106,14 @@ watch([search, statusFilter], () => { page.value = 1 })
 
 async function updateStatus(id: number, status: boolean) {
   try {
-    await $fetch(`/api/panel/catalog/reviews/${id}`, { method: 'PUT', body: { status } })
+    await $fetch(`/api/catalog/reviews/${id}`, { method: 'PUT', body: { status } })
     refresh()
   } catch (err) { console.error(err) }
 }
 
 async function deleteReview(id: number) {
   try {
-    await $fetch(`/api/panel/catalog/reviews/${id}`, { method: 'DELETE' })
+    await $fetch(`/api/catalog/reviews/${id}`, { method: 'DELETE' })
     refresh()
   } catch (err) { console.error(err) }
 }

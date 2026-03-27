@@ -50,13 +50,13 @@
 </template>
 
 <script setup lang="ts">
-definePageMeta({ layout: 'panel', middleware: ['auth', 'admin'] })
+definePageMeta({ layout: 'panel', middleware: ['admin'] })
 
 const { t } = useI18n()
 const { locales } = useLanguages()
 const languages = computed(() => locales.value || [])
 
-const { data, pending: loading, refresh } = await useApi<any>('/api/panel/cms/topics')
+const { data, pending: loading, refresh } = await useApi<any>('/api/cms/topics')
 const items = computed(() => data.value?.data || [])
 
 const columns = [
@@ -72,6 +72,7 @@ const saving = ref(false)
 
 const createDescriptions = () => {
   const d: Record<string, { name: string }> = {}
+  if (!languages.value?.length) return d
   for (const l of languages.value) d[l.code] = { name: '' }
   return d
 }
@@ -95,7 +96,7 @@ function openModal(item?: any) {
 async function save() {
   saving.value = true
   try {
-    const url = editing.value ? `/api/panel/cms/topics/${editing.value.id}` : '/api/panel/cms/topics'
+    const url = editing.value ? `/api/cms/topics/${editing.value.id}` : '/api/cms/topics'
     await $fetch(url, { method: editing.value ? 'PUT' : 'POST', body: topicForm })
     modalOpen.value = false
     refresh()
@@ -103,6 +104,6 @@ async function save() {
 }
 
 async function deleteItem(id: number) {
-  try { await $fetch(`/api/panel/cms/topics/${id}`, { method: 'DELETE' }); refresh() } catch (err) { console.error(err) }
+  try { await $fetch(`/api/cms/topics/${id}`, { method: 'DELETE' }); refresh() } catch (err) { console.error(err) }
 }
 </script>

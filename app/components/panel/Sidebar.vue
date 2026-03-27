@@ -140,6 +140,11 @@ const navigationItems = computed(() => {
       icon: 'i-heroicons-paint-brush',
       children: [
         {
+          label: t('panel.nav.themes', 'Themes'),
+          to: localePath('/panel/design/themes'),
+          onSelect: () => emit('navigate'),
+        },
+        {
           label: t('panel.nav.banners', 'Banners'),
           to: localePath('/panel/design/banners'),
           onSelect: () => emit('navigate'),

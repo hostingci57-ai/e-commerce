@@ -46,7 +46,7 @@
 </template>
 
 <script setup lang="ts">
-definePageMeta({ layout: 'panel', middleware: ['auth', 'admin'] })
+definePageMeta({ layout: 'panel', middleware: ['admin'] })
 
 const { t } = useI18n()
 const search = ref('')
@@ -57,7 +57,7 @@ const page = ref(1)
 const limit = 20
 
 const statusOptions = [
-  { label: t('panel.allStatuses', 'All Statuses'), value: '' },
+  { label: t('panel.allStatuses', 'All Statuses'), value: 'all' },
   { label: t('panel.orders.pending', 'Pending'), value: 'pending' },
   { label: t('panel.orders.processing', 'Processing'), value: 'processing' },
   { label: t('panel.orders.shipped', 'Shipped'), value: 'shipped' },
@@ -72,7 +72,7 @@ const { data, pending: loading } = await useApi<any>(
     if (statusFilter.value) params.set('status', statusFilter.value)
     if (dateFrom.value) params.set('dateFrom', dateFrom.value)
     if (dateTo.value) params.set('dateTo', dateTo.value)
-    return `/api/panel/sales/orders?${params.toString()}`
+    return `/api/sales/orders?${params.toString()}`
   }),
 )
 

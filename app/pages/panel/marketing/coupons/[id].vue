@@ -54,7 +54,7 @@
 </template>
 
 <script setup lang="ts">
-definePageMeta({ layout: 'panel', middleware: ['auth', 'admin'] })
+definePageMeta({ layout: 'panel', middleware: ['admin'] })
 
 const { t } = useI18n()
 const route = useRoute()
@@ -71,7 +71,7 @@ const form = reactive({
   usesTotal: 0, usesCustomer: 1, dateStart: '', dateEnd: '', status: true,
 })
 
-const { data: itemData, pending: loadingItem } = await useApi<any>(`/api/panel/marketing/coupons/${itemId}`)
+const { data: itemData, pending: loadingItem } = await useApi<any>(`/api/marketing/coupons/${itemId}`)
 
 watch(itemData, (data) => {
   if (data?.data) {
@@ -99,7 +99,7 @@ function validate(state: typeof form) {
 async function onSubmit() {
   saving.value = true
   try {
-    await $fetch(`/api/panel/marketing/coupons/${itemId}`, { method: 'PUT', body: form })
+    await $fetch(`/api/marketing/coupons/${itemId}`, { method: 'PUT', body: form })
     router.push('/panel/marketing/coupons')
   } catch (err) { console.error(err) } finally { saving.value = false }
 }

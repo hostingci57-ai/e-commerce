@@ -32,7 +32,7 @@
 </template>
 
 <script setup lang="ts">
-definePageMeta({ layout: 'panel', middleware: ['auth', 'admin'] })
+definePageMeta({ layout: 'panel', middleware: ['admin'] })
 
 const { t } = useI18n()
 const router = useRouter()
@@ -49,7 +49,7 @@ function validate(state: typeof form) {
 async function onSubmit() {
   saving.value = true
   try {
-    await $fetch('/api/panel/catalog/manufacturers', { method: 'POST', body: form })
+    await $fetch('/api/catalog/manufacturers', { method: 'POST', body: form })
     router.push('/panel/catalog/manufacturers')
   } catch (err) { console.error('Save failed:', err) } finally { saving.value = false }
 }

@@ -61,7 +61,7 @@
 </template>
 
 <script setup lang="ts">
-definePageMeta({ layout: 'panel', middleware: ['auth', 'admin'] })
+definePageMeta({ layout: 'panel', middleware: ['admin'] })
 
 const { t } = useI18n()
 const route = useRoute()
@@ -82,7 +82,7 @@ watch(languages, () => {
   }
 }, { immediate: true })
 
-const { data: itemData, pending: loadingItem } = await useApi<any>(`/api/panel/cms/articles/${itemId}`)
+const { data: itemData, pending: loadingItem } = await useApi<any>(`/api/cms/articles/${itemId}`)
 
 watch(itemData, (data) => {
   if (data?.data) {
@@ -97,10 +97,10 @@ watch(itemData, (data) => {
   }
 }, { immediate: true })
 
-const { data: topicData } = await useApi<any>('/api/panel/cms/topics/list')
+const { data: topicData } = await useApi<any>('/api/cms/topics')
 const topicOptions = computed(() => {
   const items = topicData.value?.data || []
-  return [{ label: t('panel.none', '-- None --'), value: null }, ...items.map((tp: any) => ({ label: tp.name, value: tp.id }))]
+  return [{ label: t('panel.none', '-- None --'), value: 0 }, ...items.map((tp: any) => ({ label: tp.name, value: tp.id }))]
 })
 
 const saving = ref(false)
@@ -115,7 +115,7 @@ function validate(state: typeof form) {
 async function onSubmit() {
   saving.value = true
   try {
-    await $fetch(`/api/panel/cms/articles/${itemId}`, { method: 'PUT', body: form })
+    await $fetch(`/api/cms/articles/${itemId}`, { method: 'PUT', body: form })
     router.push('/panel/cms/articles')
   } catch (err) { console.error(err) } finally { saving.value = false }
 }

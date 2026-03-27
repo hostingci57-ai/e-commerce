@@ -42,7 +42,7 @@
 </template>
 
 <script setup lang="ts">
-definePageMeta({ layout: 'panel', middleware: ['auth', 'admin'] })
+definePageMeta({ layout: 'panel', middleware: ['admin'] })
 const { t } = useI18n()
 
 const paymentMethods = [
@@ -85,7 +85,7 @@ const form = reactive<Record<string, any>>({
   cod_enabled: false, cod_min_order: 0, cod_fee: 0,
 })
 
-const { data: settingsData } = await useApi<any>('/api/panel/settings?group=payment')
+const { data: settingsData } = await useApi<any>('/api/settings?group=payment')
 watch(settingsData, (data) => {
   if (data?.data) {
     for (const [key, value] of Object.entries(data.data)) {
@@ -100,6 +100,6 @@ const saving = ref(false)
 
 async function onSubmit() {
   saving.value = true
-  try { await $fetch('/api/panel/settings', { method: 'PUT', body: { group: 'payment', settings: form } }) } catch (err) { console.error(err) } finally { saving.value = false }
+  try { await $fetch('/api/settings', { method: 'PUT', body: { group: 'payment', settings: form } }) } catch (err) { console.error(err) } finally { saving.value = false }
 }
 </script>

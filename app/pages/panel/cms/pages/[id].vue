@@ -52,7 +52,7 @@
 </template>
 
 <script setup lang="ts">
-definePageMeta({ layout: 'panel', middleware: ['auth', 'admin'] })
+definePageMeta({ layout: 'panel', middleware: ['admin'] })
 
 const { t } = useI18n()
 const route = useRoute()
@@ -76,7 +76,7 @@ watch(languages, () => {
   }
 }, { immediate: true })
 
-const { data: itemData, pending: loadingItem } = await useApi<any>(`/api/panel/cms/pages/${itemId}`)
+const { data: itemData, pending: loadingItem } = await useApi<any>(`/api/cms/pages/${itemId}`)
 
 watch(itemData, (data) => {
   if (data?.data) {
@@ -109,7 +109,7 @@ function validate(state: typeof form) {
 async function onSubmit() {
   saving.value = true
   try {
-    await $fetch(`/api/panel/cms/pages/${itemId}`, { method: 'PUT', body: form })
+    await $fetch(`/api/cms/pages/${itemId}`, { method: 'PUT', body: form })
     router.push('/panel/cms/pages')
   } catch (err) { console.error(err) } finally { saving.value = false }
 }

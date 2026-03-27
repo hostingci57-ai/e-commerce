@@ -88,7 +88,7 @@
 </template>
 
 <script setup lang="ts">
-definePageMeta({ layout: 'panel', middleware: ['auth', 'admin'] })
+definePageMeta({ layout: 'panel', middleware: ['admin'] })
 
 const { t } = useI18n()
 const { locales } = useLanguages()
@@ -100,7 +100,7 @@ const page = ref(1)
 const limit = 20
 
 const typeOptions = [
-  { label: t('panel.options.allTypes', 'All Types'), value: '' },
+  { label: t('panel.options.allTypes', 'All Types'), value: 'all' },
   { label: 'Select', value: 'select' },
   { label: 'Radio', value: 'radio' },
   { label: 'Checkbox', value: 'checkbox' },
@@ -118,7 +118,7 @@ const { data, pending: loading, refresh } = await useApi<any>(
     const params = new URLSearchParams({ page: String(page.value), limit: String(limit) })
     if (search.value) params.set('search', search.value)
     if (typeFilter.value) params.set('type', typeFilter.value)
-    return `/api/panel/catalog/options?${params.toString()}`
+    return `/api/catalog/options?${params.toString()}`
   }),
 )
 
@@ -141,6 +141,7 @@ const saving = ref(false)
 
 const createDescriptions = () => {
   const d: Record<string, { name: string }> = {}
+  if (!languages.value?.length) return d
   for (const l of languages.value) d[l.code] = { name: '' }
   return d
 }
@@ -186,7 +187,7 @@ function openModal(item?: any) {
 async function saveOption() {
   saving.value = true
   try {
-    const url = editing.value ? `/api/panel/catalog/options/${editing.value.id}` : '/api/panel/catalog/options'
+    const url = editing.value ? `/api/catalog/options/${editing.value.id}` : '/api/catalog/options'
     await $fetch(url, { method: editing.value ? 'PUT' : 'POST', body: optionForm })
     modalOpen.value = false
     refresh()
@@ -195,7 +196,7 @@ async function saveOption() {
 
 async function deleteOption(id: number) {
   try {
-    await $fetch(`/api/panel/catalog/options/${id}`, { method: 'DELETE' })
+    await $fetch(`/api/catalog/options/${id}`, { method: 'DELETE' })
     refresh()
   } catch (err) { console.error('Delete failed:', err) }
 }

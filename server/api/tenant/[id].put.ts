@@ -9,7 +9,7 @@ const updateTenantSchema = z.object({
   logo: z.string().max(500).nullable().optional(),
   favicon: z.string().max(500).nullable().optional(),
   status: z.boolean().optional(),
-  plan: z.enum(['basic', 'pro', 'enterprise']).optional(),
+  plan: z.enum(['basic', 'standard', 'premium']).optional(),
 })
 
 export default defineEventHandler(async (event) => {

@@ -51,7 +51,7 @@
 </template>
 
 <script setup lang="ts">
-definePageMeta({ layout: 'panel', middleware: ['auth', 'admin'] })
+definePageMeta({ layout: 'panel', middleware: ['admin'] })
 
 const { t } = useI18n()
 const route = useRoute()
@@ -65,7 +65,7 @@ const form = reactive({
 
 function addImage() { form.images.push({ image: '', link: '', title: '', sortOrder: form.images.length }) }
 
-const { data: itemData, pending: loadingItem } = await useApi<any>(`/api/panel/design/banners/${itemId}`)
+const { data: itemData, pending: loadingItem } = await useApi<any>(`/api/design/banners/${itemId}`)
 
 watch(itemData, (data) => {
   if (data?.data) {
@@ -86,7 +86,7 @@ function validate(state: typeof form) {
 async function onSubmit() {
   saving.value = true
   try {
-    await $fetch(`/api/panel/design/banners/${itemId}`, { method: 'PUT', body: form })
+    await $fetch(`/api/design/banners/${itemId}`, { method: 'PUT', body: form })
     router.push('/panel/design/banners')
   } catch (err) { console.error(err) } finally { saving.value = false }
 }

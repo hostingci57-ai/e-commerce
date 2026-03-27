@@ -35,10 +35,10 @@
 </template>
 
 <script setup lang="ts">
-definePageMeta({ layout: 'panel', middleware: ['auth', 'admin'] })
+definePageMeta({ layout: 'panel', middleware: ['admin'] })
 const { t } = useI18n()
 
-const { data, pending: loading, refresh } = await useApi<any>('/api/panel/localisation/tax-classes')
+const { data, pending: loading, refresh } = await useApi<any>('/api/localisation/tax-classes')
 const items = computed(() => data.value?.data || [])
 
 const columns = [
@@ -61,13 +61,13 @@ function openModal(item?: any) {
 async function save() {
   saving.value = true
   try {
-    const url = editing.value ? `/api/panel/localisation/tax-classes/${editing.value.id}` : '/api/panel/localisation/tax-classes'
+    const url = editing.value ? `/api/localisation/tax-classes/${editing.value.id}` : '/api/localisation/tax-classes'
     await $fetch(url, { method: editing.value ? 'PUT' : 'POST', body: form })
     modalOpen.value = false; refresh()
   } catch (err) { console.error(err) } finally { saving.value = false }
 }
 
 async function deleteItem(id: number) {
-  try { await $fetch(`/api/panel/localisation/tax-classes/${id}`, { method: 'DELETE' }); refresh() } catch (err) { console.error(err) }
+  try { await $fetch(`/api/localisation/tax-classes/${id}`, { method: 'DELETE' }); refresh() } catch (err) { console.error(err) }
 }
 </script>

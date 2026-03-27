@@ -144,13 +144,13 @@
 </template>
 
 <script setup lang="ts">
-definePageMeta({ layout: 'panel', middleware: ['auth', 'admin'] })
+definePageMeta({ layout: 'panel', middleware: ['admin'] })
 
 const { t } = useI18n()
 const route = useRoute()
 const orderId = route.params.id as string
 
-const { data: orderData, pending: loadingOrder, refresh } = await useApi<any>(`/api/panel/sales/orders/${orderId}`)
+const { data: orderData, pending: loadingOrder, refresh } = await useApi<any>(`/api/sales/orders/${orderId}`)
 
 const order = computed(() => orderData.value?.data?.order || null)
 const orderProducts = computed(() => orderData.value?.data?.products || [])
@@ -158,7 +158,7 @@ const orderTotals = computed(() => orderData.value?.data?.totals || [])
 const orderHistory = computed(() => orderData.value?.data?.history || [])
 
 // Fetch available statuses
-const { data: statusData } = await useApi<any>('/api/panel/localisation/statuses/list')
+const { data: statusData } = await useApi<any>('/api/localisation/statuses')
 const statusOptions = computed(() => {
   const items = statusData.value?.data || []
   return items.map((s: any) => ({ label: s.name, value: s.id }))
@@ -184,7 +184,7 @@ async function updateOrderStatus() {
   if (!newStatusId.value) return
   updatingStatus.value = true
   try {
-    await $fetch(`/api/panel/sales/orders/${orderId}/status`, {
+    await $fetch(`/api/sales/orders/${orderId}/status`, {
       method: 'POST',
       body: { orderStatusId: newStatusId.value, comment: statusComment.value },
     })

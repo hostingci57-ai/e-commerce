@@ -382,3 +382,65 @@ export interface Setting {
   value: string | null
   serialized: boolean
 }
+
+// ── Theme ──
+export interface ThemeColorsConfig {
+  primary: string
+  secondary: string
+  accent: string
+  background: string
+  surface: string
+  text: string
+}
+
+export interface ThemeTypographyConfig {
+  headingFont: string
+  bodyFont: string
+  fontSize: string
+}
+
+export interface ThemeLayoutConfig {
+  headerStyle: 'standard' | 'centered' | 'minimal' | 'mega'
+  footerStyle: 'standard' | 'minimal' | 'columns' | 'dark'
+  productCardStyle: 'standard' | 'overlay' | 'minimal' | 'bordered'
+  categoryStyle: 'grid' | 'list' | 'sidebar'
+  homepageLayout: 'hero' | 'slider' | 'grid' | 'minimal'
+}
+
+export interface ThemeComponentsConfig {
+  roundedCorners: 'none' | 'sm' | 'md' | 'lg' | 'full'
+  buttonStyle: 'solid' | 'outline' | 'ghost'
+  cardShadow: 'none' | 'sm' | 'md' | 'lg'
+}
+
+export interface ThemeConfig {
+  colors: ThemeColorsConfig
+  typography: ThemeTypographyConfig
+  layout: ThemeLayoutConfig
+  components: ThemeComponentsConfig
+  custom_css: string
+}
+
+export interface Theme {
+  id: number
+  slug: string
+  name: string
+  description: string | null
+  version: string
+  previewImage: string | null
+  isDefault: boolean
+  config: ThemeConfig
+  status: boolean
+  createdAt: Date
+  updatedAt: Date
+}
+
+export interface TenantTheme {
+  id: number
+  tenantId: number
+  themeId: number
+  customizations: Partial<ThemeConfig> | null
+  customCss: string | null
+  createdAt: Date
+  updatedAt: Date
+}

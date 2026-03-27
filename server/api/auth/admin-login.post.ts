@@ -1,6 +1,6 @@
 import { eq, and } from 'drizzle-orm'
 import { z } from 'zod'
-import { v4 as uuidv4 } from 'uuid'
+const uuidv4 = () => crypto.randomUUID()
 import { users, sessions } from '../../database/schema'
 
 const adminLoginSchema = z.object({
@@ -53,8 +53,8 @@ export default defineEventHandler(async (event) => {
   // Set cookie
   setCookie(event, 'session_id', sessionId, {
     httpOnly: true,
-    secure: true,
-    sameSite: 'strict',
+    secure: process.env.NODE_ENV === 'production',
+    sameSite: 'lax',
     path: '/',
     maxAge: 8 * 60 * 60,
   })

@@ -146,7 +146,7 @@
 <script setup lang="ts">
 import type { PaginatedResponse } from '~~/shared/types/api'
 
-definePageMeta({ layout: 'panel', middleware: ['auth', 'admin'] })
+definePageMeta({ layout: 'panel', middleware: ['admin'] })
 
 const { t } = useI18n()
 
@@ -158,17 +158,17 @@ const limit = 20
 const rowSelection = ref<Record<string, boolean>>({})
 
 const statusOptions = [
-  { label: t('panel.allStatuses', 'All Statuses'), value: '' },
+  { label: t('panel.allStatuses', 'All Statuses'), value: 'all' },
   { label: t('panel.active', 'Active'), value: '1' },
   { label: t('panel.inactive', 'Inactive'), value: '0' },
 ]
 
 // Fetch categories for filter
-const { data: categoriesData } = await useApi<Array<{ id: number; name: string }>>('/api/panel/catalog/categories/list')
+const { data: categoriesData } = await useApi<Array<{ id: number; name: string }>>('/api/catalog/categories')
 const categoryOptions = computed(() => {
   const cats = categoriesData.value?.data || []
   return [
-    { label: t('panel.products.filterCategory', 'All Categories'), value: '' },
+    { label: t('panel.products.filterCategory', 'All Categories'), value: 'all' },
     ...cats.map(c => ({ label: c.name, value: String(c.id) })),
   ]
 })
@@ -190,7 +190,7 @@ const { data: productsData, pending: loading, refresh } = await useApi<Paginated
     if (queryParams.value.search) params.set('search', queryParams.value.search)
     if (queryParams.value.status) params.set('status', queryParams.value.status)
     if (queryParams.value.categoryId) params.set('categoryId', queryParams.value.categoryId)
-    return `/api/panel/catalog/products?${params.toString()}`
+    return `/api/catalog/products?${params.toString()}`
   }),
 )
 
@@ -230,7 +230,7 @@ async function deleteProduct() {
   if (!deleteTarget.value) return
   deleting.value = true
   try {
-    await $fetch(`/api/panel/catalog/products/${deleteTarget.value.id}`, { method: 'DELETE' })
+    await $fetch(`/api/catalog/products/${deleteTarget.value.id}`, { method: 'DELETE' })
     deleteModalOpen.value = false
     refresh()
   } catch (err) {
@@ -244,7 +244,7 @@ async function bulkAction(action: string) {
   const ids = selectedRows.value
   if (!ids.length) return
   try {
-    await $fetch('/api/panel/catalog/products/bulk', {
+    await $fetch('/api/catalog/products/bulk', {
       method: 'POST',
       body: { action, ids: ids.map(Number) },
     })

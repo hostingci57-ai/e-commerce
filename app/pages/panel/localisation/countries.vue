@@ -50,7 +50,7 @@
 </template>
 
 <script setup lang="ts">
-definePageMeta({ layout: 'panel', middleware: ['auth', 'admin'] })
+definePageMeta({ layout: 'panel', middleware: ['admin'] })
 const { t } = useI18n()
 const search = ref('')
 const page = ref(1)
@@ -60,7 +60,7 @@ const { data, pending: loading, refresh } = await useApi<any>(
   computed(() => {
     const params = new URLSearchParams({ page: String(page.value), limit: String(limit) })
     if (search.value) params.set('search', search.value)
-    return `/api/panel/localisation/countries?${params.toString()}`
+    return `/api/localisation/countries?${params.toString()}`
   }),
 )
 const items = computed(() => data.value?.data || [])
@@ -90,13 +90,13 @@ function openModal(item?: any) {
 async function save() {
   saving.value = true
   try {
-    const url = editing.value ? `/api/panel/localisation/countries/${editing.value.id}` : '/api/panel/localisation/countries'
+    const url = editing.value ? `/api/localisation/countries/${editing.value.id}` : '/api/localisation/countries'
     await $fetch(url, { method: editing.value ? 'PUT' : 'POST', body: form })
     modalOpen.value = false; refresh()
   } catch (err) { console.error(err) } finally { saving.value = false }
 }
 
 async function deleteItem(id: number) {
-  try { await $fetch(`/api/panel/localisation/countries/${id}`, { method: 'DELETE' }); refresh() } catch (err) { console.error(err) }
+  try { await $fetch(`/api/localisation/countries/${id}`, { method: 'DELETE' }); refresh() } catch (err) { console.error(err) }
 }
 </script>

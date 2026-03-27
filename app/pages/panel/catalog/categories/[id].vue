@@ -69,7 +69,7 @@
 </template>
 
 <script setup lang="ts">
-definePageMeta({ layout: 'panel', middleware: ['auth', 'admin'] })
+definePageMeta({ layout: 'panel', middleware: ['admin'] })
 
 const { t } = useI18n()
 const route = useRoute()
@@ -103,7 +103,7 @@ watch(languages, () => {
   }
 }, { immediate: true })
 
-const { data: itemData, pending: loadingItem } = await useApi<any>(`/api/panel/catalog/categories/${itemId}`)
+const { data: itemData, pending: loadingItem } = await useApi<any>(`/api/catalog/categories/${itemId}`)
 
 watch(itemData, (data) => {
   if (data?.data) {
@@ -127,11 +127,11 @@ watch(itemData, (data) => {
   }
 }, { immediate: true })
 
-const { data: parentData } = await useApi<Array<{ id: number; name: string; level: number }>>('/api/panel/catalog/categories/tree')
+const { data: parentData } = await useApi<Array<{ id: number; name: string; level: number }>>('/api/catalog/categories/tree')
 const parentOptions = computed(() => {
   const items = (parentData.value?.data || []).filter((c: any) => c.id !== Number(itemId))
   return [
-    { label: t('panel.categories.noParent', '-- No Parent --'), value: null },
+    { label: t('panel.categories.noParent', '-- No Parent --'), value: 0 },
     ...items.map((c: any) => ({ label: `${'—'.repeat(c.level || 0)} ${c.name}`, value: c.id })),
   ]
 })
@@ -150,7 +150,7 @@ function validate(state: typeof form) {
 async function onSubmit() {
   saving.value = true
   try {
-    await $fetch(`/api/panel/catalog/categories/${itemId}`, { method: 'PUT', body: form })
+    await $fetch(`/api/catalog/categories/${itemId}`, { method: 'PUT', body: form })
     router.push('/panel/catalog/categories')
   } catch (err) {
     console.error('Save failed:', err)

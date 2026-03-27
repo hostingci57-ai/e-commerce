@@ -165,7 +165,7 @@
 </template>
 
 <script setup lang="ts">
-definePageMeta({ layout: 'panel', middleware: ['auth', 'admin'] })
+definePageMeta({ layout: 'panel', middleware: ['admin'] })
 
 const { t } = useI18n()
 const route = useRoute()
@@ -217,7 +217,7 @@ const form = reactive({
 })
 
 // Fetch product
-const { data: productData, pending: loadingProduct } = await useApi<any>(`/api/panel/catalog/products/${productId}`)
+const { data: productData, pending: loadingProduct } = await useApi<any>(`/api/catalog/products/${productId}`)
 
 watch(productData, (data) => {
   if (data?.data) {
@@ -275,19 +275,19 @@ watch(languages, () => {
 }, { immediate: true })
 
 // Lookups
-const { data: mfData } = await useApi<Array<{ id: number; name: string }>>('/api/panel/catalog/manufacturers/list')
+const { data: mfData } = await useApi<Array<{ id: number; name: string }>>('/api/catalog/manufacturers')
 const manufacturerOptions = computed(() => {
   const items = mfData.value?.data || []
-  return [{ label: t('panel.none', '-- None --'), value: null }, ...items.map(m => ({ label: m.name, value: m.id }))]
+  return [{ label: t('panel.none', '-- None --'), value: 0 }, ...items.map(m => ({ label: m.name, value: m.id }))]
 })
 
-const { data: tcData } = await useApi<Array<{ id: number; title: string }>>('/api/panel/localisation/tax-classes/list')
+const { data: tcData } = await useApi<Array<{ id: number; title: string }>>('/api/localisation/tax-classes')
 const taxClassOptions = computed(() => {
   const items = tcData.value?.data || []
-  return [{ label: t('panel.none', '-- None --'), value: null }, ...items.map(tc => ({ label: tc.title, value: tc.id }))]
+  return [{ label: t('panel.none', '-- None --'), value: 0 }, ...items.map(tc => ({ label: tc.title, value: tc.id }))]
 })
 
-const { data: catData } = await useApi<Array<{ id: number; name: string; level: number }>>('/api/panel/catalog/categories/tree')
+const { data: catData } = await useApi<Array<{ id: number; name: string; level: number }>>('/api/catalog/categories/tree')
 const allCategories = computed(() => catData.value?.data || [])
 
 const saving = ref(false)
@@ -304,7 +304,7 @@ function validate(state: typeof form) {
 async function onSubmit() {
   saving.value = true
   try {
-    await $fetch(`/api/panel/catalog/products/${productId}`, {
+    await $fetch(`/api/catalog/products/${productId}`, {
       method: 'PUT',
       body: form,
     })

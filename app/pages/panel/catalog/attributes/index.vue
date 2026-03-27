@@ -105,7 +105,7 @@
 </template>
 
 <script setup lang="ts">
-definePageMeta({ layout: 'panel', middleware: ['auth', 'admin'] })
+definePageMeta({ layout: 'panel', middleware: ['admin'] })
 
 const { t } = useI18n()
 const { locales } = useLanguages()
@@ -122,7 +122,7 @@ const { data: attrData, pending: attrLoading, refresh: refreshAttrs } = await us
   computed(() => {
     const params = new URLSearchParams()
     if (attrSearch.value) params.set('search', attrSearch.value)
-    return `/api/panel/catalog/attributes?${params.toString()}`
+    return `/api/catalog/attributes?${params.toString()}`
   }),
 )
 const attributes = computed(() => attrData.value?.data || [])
@@ -140,7 +140,7 @@ const { data: groupData, pending: groupLoading, refresh: refreshGroups } = await
   computed(() => {
     const params = new URLSearchParams()
     if (groupSearch.value) params.set('search', groupSearch.value)
-    return `/api/panel/catalog/attributes/groups?${params.toString()}`
+    return `/api/catalog/attributes/groups?${params.toString()}`
   }),
 )
 const groups = computed(() => groupData.value?.data || [])
@@ -153,7 +153,7 @@ const groupColumns = [
 
 const groupOptions = computed(() => {
   return [
-    { label: t('panel.none', '-- None --'), value: null },
+    { label: t('panel.none', '-- None --'), value: 0 },
     ...groups.value.map((g: any) => ({ label: g.name, value: g.id })),
   ]
 })
@@ -165,6 +165,7 @@ const attrSaving = ref(false)
 
 const createAttrDescriptions = () => {
   const d: Record<string, { name: string }> = {}
+  if (!languages.value?.length) return d
   for (const l of languages.value) d[l.code] = { name: '' }
   return d
 }
@@ -193,8 +194,8 @@ async function saveAttr() {
   attrSaving.value = true
   try {
     const url = editingAttr.value
-      ? `/api/panel/catalog/attributes/${editingAttr.value.id}`
-      : '/api/panel/catalog/attributes'
+      ? `/api/catalog/attributes/${editingAttr.value.id}`
+      : '/api/catalog/attributes'
     await $fetch(url, { method: editingAttr.value ? 'PUT' : 'POST', body: attrForm })
     attrModalOpen.value = false
     refreshAttrs()
@@ -203,7 +204,7 @@ async function saveAttr() {
 
 async function deleteAttr(id: number) {
   try {
-    await $fetch(`/api/panel/catalog/attributes/${id}`, { method: 'DELETE' })
+    await $fetch(`/api/catalog/attributes/${id}`, { method: 'DELETE' })
     refreshAttrs()
   } catch (err) { console.error('Delete failed:', err) }
 }
@@ -215,6 +216,7 @@ const groupSaving = ref(false)
 
 const createGroupDescriptions = () => {
   const d: Record<string, { name: string }> = {}
+  if (!languages.value?.length) return d
   for (const l of languages.value) d[l.code] = { name: '' }
   return d
 }
@@ -241,8 +243,8 @@ async function saveGroup() {
   groupSaving.value = true
   try {
     const url = editingGroup.value
-      ? `/api/panel/catalog/attributes/groups/${editingGroup.value.id}`
-      : '/api/panel/catalog/attributes/groups'
+      ? `/api/catalog/attributes/groups/${editingGroup.value.id}`
+      : '/api/catalog/attributes/groups'
     await $fetch(url, { method: editingGroup.value ? 'PUT' : 'POST', body: groupForm })
     groupModalOpen.value = false
     refreshGroups()
@@ -251,7 +253,7 @@ async function saveGroup() {
 
 async function deleteGroup(id: number) {
   try {
-    await $fetch(`/api/panel/catalog/attributes/groups/${id}`, { method: 'DELETE' })
+    await $fetch(`/api/catalog/attributes/groups/${id}`, { method: 'DELETE' })
     refreshGroups()
   } catch (err) { console.error('Delete failed:', err) }
 }

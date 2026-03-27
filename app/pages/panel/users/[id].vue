@@ -48,7 +48,7 @@
 </template>
 
 <script setup lang="ts">
-definePageMeta({ layout: 'panel', middleware: ['auth', 'admin'] })
+definePageMeta({ layout: 'panel', middleware: ['admin'] })
 const { t } = useI18n()
 const route = useRoute()
 const router = useRouter()
@@ -59,7 +59,7 @@ const form = reactive({
   password: '', confirmPassword: '', userGroupId: null as number | null, status: true,
 })
 
-const { data: itemData, pending: loadingItem } = await useApi<any>(`/api/panel/users/${itemId}`)
+const { data: itemData, pending: loadingItem } = await useApi<any>(`/api/users/${itemId}`)
 
 watch(itemData, (data) => {
   if (data?.data) {
@@ -70,10 +70,10 @@ watch(itemData, (data) => {
   }
 }, { immediate: true })
 
-const { data: groupData } = await useApi<any>('/api/panel/users/groups/list')
+const { data: groupData } = await useApi<any>('/api/users/groups')
 const groupOptions = computed(() => {
   const items = groupData.value?.data || []
-  return [{ label: t('panel.none', '-- None --'), value: null }, ...items.map((g: any) => ({ label: g.name, value: g.id }))]
+  return [{ label: t('panel.none', '-- None --'), value: 0 }, ...items.map((g: any) => ({ label: g.name, value: g.id }))]
 })
 
 const saving = ref(false)
@@ -92,7 +92,7 @@ async function onSubmit() {
   try {
     const { confirmPassword, ...body } = form
     if (!body.password) delete (body as any).password
-    await $fetch(`/api/panel/users/${itemId}`, { method: 'PUT', body })
+    await $fetch(`/api/users/${itemId}`, { method: 'PUT', body })
     router.push('/panel/users')
   } catch (err) { console.error(err) } finally { saving.value = false }
 }

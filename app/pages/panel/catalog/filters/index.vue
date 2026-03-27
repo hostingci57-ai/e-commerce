@@ -103,7 +103,7 @@
 </template>
 
 <script setup lang="ts">
-definePageMeta({ layout: 'panel', middleware: ['auth', 'admin'] })
+definePageMeta({ layout: 'panel', middleware: ['admin'] })
 
 const { t } = useI18n()
 const { locales } = useLanguages()
@@ -116,6 +116,7 @@ const tabItems = [
 
 const createDescriptions = () => {
   const d: Record<string, { name: string }> = {}
+  if (!languages.value?.length) return d
   for (const l of languages.value) d[l.code] = { name: '' }
   return d
 }
@@ -123,7 +124,7 @@ const createDescriptions = () => {
 // ── Filters ──
 const filterSearch = ref('')
 const { data: filterData, pending: filterLoading, refresh: refreshFilters } = await useApi<any>(
-  computed(() => `/api/panel/catalog/filters?search=${filterSearch.value}`),
+  computed(() => `/api/catalog/filters?search=${filterSearch.value}`),
 )
 const filters = computed(() => filterData.value?.data || [])
 
@@ -137,7 +138,7 @@ const filterColumns = [
 // ── Groups ──
 const groupSearch = ref('')
 const { data: groupData, pending: groupLoading, refresh: refreshGroups } = await useApi<any>(
-  computed(() => `/api/panel/catalog/filters/groups?search=${groupSearch.value}`),
+  computed(() => `/api/catalog/filters/groups?search=${groupSearch.value}`),
 )
 const groups = computed(() => groupData.value?.data || [])
 
@@ -148,7 +149,7 @@ const groupColumns = [
 ]
 
 const groupOptions = computed(() => [
-  { label: t('panel.none', '-- None --'), value: null },
+  { label: t('panel.none', '-- None --'), value: 0 },
   ...groups.value.map((g: any) => ({ label: g.name, value: g.id })),
 ])
 
@@ -175,7 +176,7 @@ function openFilterModal(item?: any) {
 async function saveFilter() {
   filterSaving.value = true
   try {
-    const url = editingFilter.value ? `/api/panel/catalog/filters/${editingFilter.value.id}` : '/api/panel/catalog/filters'
+    const url = editingFilter.value ? `/api/catalog/filters/${editingFilter.value.id}` : '/api/catalog/filters'
     await $fetch(url, { method: editingFilter.value ? 'PUT' : 'POST', body: filterForm })
     filterModalOpen.value = false
     refreshFilters()
@@ -183,7 +184,7 @@ async function saveFilter() {
 }
 
 async function deleteFilter(id: number) {
-  try { await $fetch(`/api/panel/catalog/filters/${id}`, { method: 'DELETE' }); refreshFilters() } catch (err) { console.error(err) }
+  try { await $fetch(`/api/catalog/filters/${id}`, { method: 'DELETE' }); refreshFilters() } catch (err) { console.error(err) }
 }
 
 // Group Modal
@@ -208,7 +209,7 @@ function openGroupModal(item?: any) {
 async function saveGroup() {
   groupSaving.value = true
   try {
-    const url = editingGroup.value ? `/api/panel/catalog/filters/groups/${editingGroup.value.id}` : '/api/panel/catalog/filters/groups'
+    const url = editingGroup.value ? `/api/catalog/filters/groups/${editingGroup.value.id}` : '/api/catalog/filters/groups'
     await $fetch(url, { method: editingGroup.value ? 'PUT' : 'POST', body: groupForm })
     groupModalOpen.value = false
     refreshGroups()
@@ -216,6 +217,6 @@ async function saveGroup() {
 }
 
 async function deleteGroup(id: number) {
-  try { await $fetch(`/api/panel/catalog/filters/groups/${id}`, { method: 'DELETE' }); refreshGroups() } catch (err) { console.error(err) }
+  try { await $fetch(`/api/catalog/filters/groups/${id}`, { method: 'DELETE' }); refreshGroups() } catch (err) { console.error(err) }
 }
 </script>

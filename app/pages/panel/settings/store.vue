@@ -76,7 +76,7 @@
 </template>
 
 <script setup lang="ts">
-definePageMeta({ layout: 'panel', middleware: ['auth', 'admin'] })
+definePageMeta({ layout: 'panel', middleware: ['admin'] })
 const { t } = useI18n()
 
 const form = reactive({
@@ -86,7 +86,7 @@ const form = reactive({
   image_product_width: 500, image_product_height: 500, image_thumb_width: 100, image_thumb_height: 100,
 })
 
-const { data: settingsData } = await useApi<any>('/api/panel/settings?group=store')
+const { data: settingsData } = await useApi<any>('/api/settings?group=store')
 watch(settingsData, (data) => {
   if (data?.data) {
     for (const [key, value] of Object.entries(data.data)) {
@@ -98,13 +98,13 @@ watch(settingsData, (data) => {
   }
 }, { immediate: true })
 
-const { data: statusData } = await useApi<any>('/api/panel/localisation/statuses/list')
+const { data: statusData } = await useApi<any>('/api/localisation/statuses')
 const statusOptions = computed(() => (statusData.value?.data || []).map((s: any) => ({ label: s.name, value: s.id })))
 
 const saving = ref(false)
 
 async function onSubmit() {
   saving.value = true
-  try { await $fetch('/api/panel/settings', { method: 'PUT', body: { group: 'store', settings: form } }) } catch (err) { console.error(err) } finally { saving.value = false }
+  try { await $fetch('/api/settings', { method: 'PUT', body: { group: 'store', settings: form } }) } catch (err) { console.error(err) } finally { saving.value = false }
 }
 </script>

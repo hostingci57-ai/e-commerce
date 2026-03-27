@@ -33,7 +33,7 @@
 </template>
 
 <script setup lang="ts">
-definePageMeta({ layout: 'panel', middleware: ['auth', 'admin'] })
+definePageMeta({ layout: 'panel', middleware: ['admin'] })
 
 const { t } = useI18n()
 const search = ref('')
@@ -42,7 +42,7 @@ const page = ref(1)
 const limit = 20
 
 const statusOptions = [
-  { label: t('panel.allStatuses', 'All'), value: '' },
+  { label: t('panel.allStatuses', 'All'), value: 'all' },
   { label: t('panel.active', 'Active'), value: '1' },
   { label: t('panel.inactive', 'Inactive'), value: '0' },
 ]
@@ -52,7 +52,7 @@ const { data, pending: loading, refresh } = await useApi<any>(
     const params = new URLSearchParams({ page: String(page.value), limit: String(limit) })
     if (search.value) params.set('search', search.value)
     if (statusFilter.value) params.set('status', statusFilter.value)
-    return `/api/panel/cms/articles?${params.toString()}`
+    return `/api/cms/articles?${params.toString()}`
   }),
 )
 
@@ -70,7 +70,7 @@ const columns = [
 watch([search, statusFilter], () => { page.value = 1 })
 
 async function deleteItem(id: number) {
-  try { await $fetch(`/api/panel/cms/articles/${id}`, { method: 'DELETE' }); refresh() } catch (err) { console.error(err) }
+  try { await $fetch(`/api/cms/articles/${id}`, { method: 'DELETE' }); refresh() } catch (err) { console.error(err) }
 }
 
 function formatDate(date: string | Date) {

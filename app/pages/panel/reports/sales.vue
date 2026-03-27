@@ -49,7 +49,7 @@
 </template>
 
 <script setup lang="ts">
-definePageMeta({ layout: 'panel', middleware: ['auth', 'admin'] })
+definePageMeta({ layout: 'panel', middleware: ['admin'] })
 const { t } = useI18n()
 
 const dateFrom = ref('')
@@ -68,7 +68,7 @@ const { data, pending: loading, refresh } = await useApi<any>(
     const params = new URLSearchParams({ groupBy: groupBy.value })
     if (dateFrom.value) params.set('dateFrom', dateFrom.value)
     if (dateTo.value) params.set('dateTo', dateTo.value)
-    return `/api/panel/reports/sales?${params.toString()}`
+    return `/api/reports/sales?${params.toString()}`
   }),
 )
 

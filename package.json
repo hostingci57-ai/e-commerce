@@ -13,27 +13,29 @@
     "db:studio": "drizzle-kit studio"
   },
   "dependencies": {
-    "nuxt": "^3.14",
-    "@nuxt/ui": "^3.0",
-    "@nuxt/icon": "^1.0",
     "@iconify-json/lucide": "latest",
+    "@nuxt/icon": "^1.0",
+    "@nuxt/ui": "^3.0",
     "@pinia/nuxt": "^0.9",
-    "pinia": "^2.2",
-    "drizzle-orm": "^0.45",
-    "pg": "^8.13",
-    "ioredis": "^5.4",
-    "socket.io": "^4.8",
-    "socket.io-client": "^4.8",
     "@socket.io/redis-adapter": "^8.3",
     "argon2": "^0.41",
-    "zod": "^3.23",
-    "nanoid": "^5.0"
+    "drizzle-orm": "^0.45",
+    "ioredis": "^5.4",
+    "nanoid": "^5.0",
+    "nuxt": "^3.14",
+    "pg": "^8.13",
+    "pinia": "^2.2",
+    "socket.io": "^4.8",
+    "socket.io-client": "^4.8",
+    "uuid": "^13.0.0",
+    "zod": "^3.23"
   },
   "devDependencies": {
-    "drizzle-kit": "^0.31",
     "@nuxt/devtools": "latest",
     "@types/node": "^22",
     "@types/pg": "^8.11",
+    "@types/uuid": "^10.0.0",
+    "drizzle-kit": "^0.31",
     "typescript": "^5.6"
   }
 }

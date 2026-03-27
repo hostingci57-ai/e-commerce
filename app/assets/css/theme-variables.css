@@ -1,0 +1,112 @@
+/*
+ * Theme CSS Custom Properties
+ * Default fallback values — overridden at runtime by useTheme().applyTheme()
+ */
+:root {
+  /* Colors */
+  --theme-primary: #16a34a;
+  --theme-secondary: #0f766e;
+  --theme-accent: #f59e0b;
+  --theme-background: #ffffff;
+  --theme-surface: #f8fafc;
+  --theme-text: #0f172a;
+
+  /* Typography */
+  --theme-heading-font: 'Inter', sans-serif;
+  --theme-body-font: 'Inter', sans-serif;
+  --theme-font-size: 1rem;
+
+  /* Components */
+  --theme-rounded: 0.375rem;
+  --theme-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+/* ── Apply theme variables to storefront ── */
+.storefront-themed {
+  background-color: var(--theme-background);
+  color: var(--theme-text);
+  font-family: var(--theme-body-font);
+  font-size: var(--theme-font-size);
+}
+
+.storefront-themed h1,
+.storefront-themed h2,
+.storefront-themed h3,
+.storefront-themed h4,
+.storefront-themed h5,
+.storefront-themed h6 {
+  font-family: var(--theme-heading-font);
+}
+
+/* ── Theme utility classes ── */
+.theme-primary {
+  color: var(--theme-primary);
+}
+
+.theme-bg-primary {
+  background-color: var(--theme-primary);
+}
+
+.theme-bg-surface {
+  background-color: var(--theme-surface);
+}
+
+.theme-bg-background {
+  background-color: var(--theme-background);
+}
+
+.theme-text {
+  color: var(--theme-text);
+}
+
+.theme-accent {
+  color: var(--theme-accent);
+}
+
+.theme-rounded {
+  border-radius: var(--theme-rounded);
+}
+
+.theme-shadow {
+  box-shadow: var(--theme-shadow);
+}
+
+/* ── Button styles driven by theme ── */
+.theme-btn-primary {
+  background-color: var(--theme-primary);
+  color: #ffffff;
+  border-radius: var(--theme-rounded);
+}
+
+.theme-btn-primary:hover {
+  background-color: var(--theme-secondary);
+}
+
+.theme-btn-outline {
+  border: 1px solid var(--theme-primary);
+  color: var(--theme-primary);
+  background: transparent;
+  border-radius: var(--theme-rounded);
+}
+
+.theme-btn-outline:hover {
+  background-color: var(--theme-primary);
+  color: #ffffff;
+}
+
+.theme-btn-ghost {
+  color: var(--theme-primary);
+  background: transparent;
+  border-radius: var(--theme-rounded);
+}
+
+.theme-btn-ghost:hover {
+  background-color: var(--theme-surface);
+}
+
+/* ── Card styles driven by theme ── */
+.theme-card {
+  background-color: var(--theme-surface);
+  border-radius: var(--theme-rounded);
+  box-shadow: var(--theme-shadow);
+}

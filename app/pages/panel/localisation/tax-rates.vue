@@ -44,16 +44,16 @@
 </template>
 
 <script setup lang="ts">
-definePageMeta({ layout: 'panel', middleware: ['auth', 'admin'] })
+definePageMeta({ layout: 'panel', middleware: ['admin'] })
 const { t } = useI18n()
 
-const { data, pending: loading, refresh } = await useApi<any>('/api/panel/localisation/tax-rates')
+const { data, pending: loading, refresh } = await useApi<any>('/api/localisation/tax-rates')
 const items = computed(() => data.value?.data || [])
 
-const { data: gzData } = await useApi<any>('/api/panel/localisation/geo-zones/list')
+const { data: gzData } = await useApi<any>('/api/localisation/geo-zones')
 const geoZoneOptions = computed(() => {
   const zones = gzData.value?.data || []
-  return [{ label: t('panel.none', '-- None --'), value: null }, ...zones.map((z: any) => ({ label: z.name, value: z.id }))]
+  return [{ label: t('panel.none', '-- None --'), value: 0 }, ...zones.map((z: any) => ({ label: z.name, value: z.id }))]
 })
 
 const columns = [
@@ -77,13 +77,13 @@ function openModal(item?: any) {
 async function save() {
   saving.value = true
   try {
-    const url = editing.value ? `/api/panel/localisation/tax-rates/${editing.value.id}` : '/api/panel/localisation/tax-rates'
+    const url = editing.value ? `/api/localisation/tax-rates/${editing.value.id}` : '/api/localisation/tax-rates'
     await $fetch(url, { method: editing.value ? 'PUT' : 'POST', body: form })
     modalOpen.value = false; refresh()
   } catch (err) { console.error(err) } finally { saving.value = false }
 }
 
 async function deleteItem(id: number) {
-  try { await $fetch(`/api/panel/localisation/tax-rates/${id}`, { method: 'DELETE' }); refresh() } catch (err) { console.error(err) }
+  try { await $fetch(`/api/localisation/tax-rates/${id}`, { method: 'DELETE' }); refresh() } catch (err) { console.error(err) }
 }
 </script>

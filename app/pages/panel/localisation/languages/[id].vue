@@ -61,7 +61,7 @@
 </template>
 
 <script setup lang="ts">
-definePageMeta({ layout: 'panel', middleware: ['auth', 'admin'] })
+definePageMeta({ layout: 'panel', middleware: ['admin'] })
 
 const { t } = useI18n()
 const route = useRoute()
@@ -69,7 +69,7 @@ const itemId = route.params.id as string
 
 const form = reactive({ name: '', code: '', nativeName: '', locale: '', image: '', sortOrder: 0, status: true })
 
-const { data: itemData, pending: loadingItem } = await useApi<any>(`/api/panel/localisation/languages/${itemId}`)
+const { data: itemData, pending: loadingItem } = await useApi<any>(`/api/localisation/languages/${itemId}`)
 
 watch(itemData, (data) => {
   if (data?.data) {
@@ -84,7 +84,7 @@ watch(itemData, (data) => {
 const savingLang = ref(false)
 async function saveLanguage() {
   savingLang.value = true
-  try { await $fetch(`/api/panel/localisation/languages/${itemId}`, { method: 'PUT', body: form }) } catch (err) { console.error(err) } finally { savingLang.value = false }
+  try { await $fetch(`/api/localisation/languages/${itemId}`, { method: 'PUT', body: form }) } catch (err) { console.error(err) } finally { savingLang.value = false }
 }
 
 // Translations
@@ -97,7 +97,7 @@ const filteredTranslations = computed(() => {
   return translations.value.filter(tr => tr.key.toLowerCase().includes(q) || tr.value.toLowerCase().includes(q))
 })
 
-function addTranslation() { translations.value.unshift({ key: '', value: '' }) }
+function addTranslation() { translations.value.unshift({ key: '', value: 'all' }) }
 function removeTranslation(idx: number) { translations.value.splice(idx, 1) }
 
 const savingTranslations = ref(false)
@@ -106,7 +106,7 @@ async function saveTranslations() {
   try {
     const data: Record<string, string> = {}
     for (const tr of translations.value) { if (tr.key) data[tr.key] = tr.value }
-    await $fetch(`/api/panel/localisation/languages/${itemId}/translations`, { method: 'PUT', body: { translations: data } })
+    await $fetch(`/api/localisation/languages/${itemId}/translations`, { method: 'PUT', body: { translations: data } })
   } catch (err) { console.error(err) } finally { savingTranslations.value = false }
 }
 </script>

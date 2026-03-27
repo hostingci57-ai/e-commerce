@@ -12,30 +12,36 @@ interface TenantInfo {
 
 /**
  * Resolve tenant from request Host header
- * 1. Check Redis cache
+ * 1. Check Redis cache (if available)
  * 2. Fallback to DB lookup via tenant_domains
  * 3. Cache result in Redis (TTL: 5 min)
  */
 export async function getTenantFromEvent(event: H3Event): Promise<TenantInfo | null> {
+  // Check if already resolved in this request
+  if (event.context.tenant) return event.context.tenant as TenantInfo
+
   const host = getRequestHost(event, { xForwardedHost: true })
   if (!host) return null
 
   // Strip port
   const domain = host.split(':')[0]
 
-  // 1. Check Redis cache
+  // 1. Check Redis cache (optional)
   const redis = useRedis()
   const cacheKey = `tenant:domain:${domain}`
 
-  try {
-    const cached = await redis.get(cacheKey)
-    if (cached) {
-      const parsed = JSON.parse(cached)
-      if (parsed === null) return null // Negative cache
-      return parsed as TenantInfo
+  if (redis) {
+    try {
+      const cached = await redis.get(cacheKey)
+      if (cached) {
+        const parsed = JSON.parse(cached)
+        if (parsed === null) return null
+        event.context.tenant = parsed
+        return parsed as TenantInfo
+      }
+    } catch {
+      // Redis unavailable — continue to DB
     }
-  } catch {
-    // Redis unavailable — continue to DB
   }
 
   // 2. DB lookup
@@ -55,12 +61,15 @@ export async function getTenantFromEvent(event: H3Event): Promise<TenantInfo | n
 
   const tenant = result[0] ?? null
 
-  // 3. Cache (5 minutes)
-  try {
-    await redis.setex(cacheKey, 300, JSON.stringify(tenant))
-  } catch {
-    // Redis unavailable — skip cache
+  // 3. Cache if Redis available (5 minutes)
+  if (redis) {
+    try {
+      await redis.setex(cacheKey, 300, JSON.stringify(tenant))
+    } catch {
+      // Redis unavailable — skip cache
+    }
   }
 
+  if (tenant) event.context.tenant = tenant
   return tenant
 }

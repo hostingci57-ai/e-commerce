@@ -54,7 +54,7 @@
 </template>
 
 <script setup lang="ts">
-definePageMeta({ layout: 'panel', middleware: ['auth', 'admin'] })
+definePageMeta({ layout: 'panel', middleware: ['admin'] })
 
 const { t } = useI18n()
 const search = ref('')
@@ -64,15 +64,15 @@ const page = ref(1)
 const limit = 20
 
 const statusOptions = [
-  { label: t('panel.allStatuses', 'All'), value: '' },
+  { label: t('panel.allStatuses', 'All'), value: 'all' },
   { label: t('panel.active', 'Active'), value: '1' },
   { label: t('panel.inactive', 'Inactive'), value: '0' },
 ]
 
-const { data: groupData } = await useApi<any>('/api/panel/customers/groups/list')
+const { data: groupData } = await useApi<any>('/api/customers/groups')
 const groupOptions = computed(() => {
   const items = groupData.value?.data || []
-  return [{ label: t('panel.customers.allGroups', 'All Groups'), value: '' }, ...items.map((g: any) => ({ label: g.name, value: String(g.id) }))]
+  return [{ label: t('panel.customers.allGroups', 'All Groups'), value: 'all' }, ...items.map((g: any) => ({ label: g.name, value: String(g.id) }))]
 })
 
 const { data, pending: loading, refresh } = await useApi<any>(
@@ -81,7 +81,7 @@ const { data, pending: loading, refresh } = await useApi<any>(
     if (search.value) params.set('search', search.value)
     if (statusFilter.value) params.set('status', statusFilter.value)
     if (groupFilter.value) params.set('customerGroupId', groupFilter.value)
-    return `/api/panel/customers?${params.toString()}`
+    return `/api/customers?${params.toString()}`
   }),
 )
 
@@ -110,7 +110,7 @@ async function deleteItem() {
   if (!deleteTarget.value) return
   deleting.value = true
   try {
-    await $fetch(`/api/panel/customers/${deleteTarget.value.id}`, { method: 'DELETE' })
+    await $fetch(`/api/customers/${deleteTarget.value.id}`, { method: 'DELETE' })
     deleteModalOpen.value = false
     refresh()
   } catch (err) { console.error(err) } finally { deleting.value = false }
